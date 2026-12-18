@@ -18,6 +18,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"github.com/Emyrk/chronicle-sidekick/internal/httpclient"
 )
 
 const (
@@ -46,7 +48,7 @@ func Ping(ctx context.Context, httpc *http.Client, baseURL string) error {
 	if err != nil {
 		return err
 	}
-	resp, err := httpc.Do(req)
+	resp, err := httpclient.WithUserAgent(httpc).Do(req)
 	if err != nil {
 		return err
 	}
@@ -256,7 +258,7 @@ func (c *Client) Upload(ctx context.Context, path, sourceID string, size int64) 
 	if httpc == nil {
 		httpc = &http.Client{Timeout: 30 * time.Minute}
 	}
-	resp, err := httpc.Do(req)
+	resp, err := httpclient.WithUserAgent(httpc).Do(req)
 	if err != nil {
 		_ = pr.CloseWithError(err)
 		return Result{}, err
@@ -318,7 +320,7 @@ func (c *Client) Reprocess(ctx context.Context, logID string) error {
 	if httpc == nil {
 		httpc = &http.Client{Timeout: 15 * time.Second}
 	}
-	resp, err := httpc.Do(req)
+	resp, err := httpclient.WithUserAgent(httpc).Do(req)
 	if err != nil {
 		return err
 	}
@@ -351,7 +353,7 @@ func (c *Client) Processing(ctx context.Context, logID string) (ProcessingResult
 	if httpc == nil {
 		httpc = &http.Client{Timeout: 15 * time.Second}
 	}
-	resp, err := httpc.Do(req)
+	resp, err := httpclient.WithUserAgent(httpc).Do(req)
 	if err != nil {
 		return ProcessingResult{}, err
 	}
@@ -438,7 +440,7 @@ func (c *Client) Have(ctx context.Context, sourceID string) (Have, error) {
 	if httpc == nil {
 		httpc = &http.Client{Timeout: 30 * time.Second}
 	}
-	resp, err := httpc.Do(req)
+	resp, err := httpclient.WithUserAgent(httpc).Do(req)
 	if err != nil {
 		return Have{}, err
 	}

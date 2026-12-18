@@ -22,7 +22,10 @@ func TestNewer(t *testing.T) {
 
 func TestLatest(t *testing.T) {
 	t.Parallel()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if got := r.UserAgent(); got != "ChronicleSidekick/1.0 (+https://chronicleclassic.com)" {
+			t.Errorf("unexpected User-Agent: %q", got)
+		}
 		_, _ = w.Write([]byte(`[
 			{"tag_name":"v1.0.0","html_url":"x","draft":true},
 			{"tag_name":"v0.3.0","html_url":"pre","prerelease":true},

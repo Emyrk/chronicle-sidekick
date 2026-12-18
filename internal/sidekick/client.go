@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Emyrk/chronicle-sidekick/internal/httpclient"
 	"github.com/Emyrk/chronicle-sidekick/internal/inspection"
 	"github.com/Emyrk/chronicle-sidekick/internal/logformat"
 )
@@ -205,7 +206,7 @@ func (c *Client) Update(ctx context.Context, status Status) (UpdateResponse, err
 
 func (c *Client) httpClient() *http.Client {
 	if c.HTTP != nil {
-		return c.HTTP
+		return httpclient.WithUserAgent(c.HTTP)
 	}
-	return &http.Client{Timeout: 30 * time.Second}
+	return httpclient.WithUserAgent(&http.Client{Timeout: 30 * time.Second})
 }
