@@ -13,6 +13,8 @@ import (
 	"time"
 
 	"golang.org/x/oauth2"
+
+	"github.com/Emyrk/chronicle-sidekick/internal/httpclient"
 )
 
 // Outcome is how a device authorization ended.
@@ -186,9 +188,9 @@ func (c *Client) clientContext(ctx context.Context) context.Context {
 
 func (c *Client) httpClient() *http.Client {
 	if c.HTTP != nil {
-		return c.HTTP
+		return httpclient.WithUserAgent(c.HTTP)
 	}
-	return &http.Client{Timeout: 30 * time.Second}
+	return httpclient.WithUserAgent(&http.Client{Timeout: 30 * time.Second})
 }
 
 func (c *Client) endpoint(path string) string {

@@ -21,6 +21,9 @@ func TestDeviceAuthorization(t *testing.T) {
 	forms := make(chan url.Values, 1)
 	mux := http.NewServeMux()
 	mux.HandleFunc("/oauth/device/authorize", func(w http.ResponseWriter, r *http.Request) {
+		if got := r.UserAgent(); got != "ChronicleSidekick/1.0 (+https://chronicleclassic.com)" {
+			t.Errorf("unexpected User-Agent: %q", got)
+		}
 		if err := r.ParseForm(); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return

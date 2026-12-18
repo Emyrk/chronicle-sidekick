@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Emyrk/chronicle-sidekick/internal/httpclient"
 )
 
 // TagPrefix marks uploader releases among the repo's other tags.
@@ -75,7 +77,7 @@ func latest(ctx context.Context, client *http.Client, url, etag string) (Release
 	if etag != "" {
 		req.Header.Set("If-None-Match", etag)
 	}
-	res, err := client.Do(req)
+	res, err := httpclient.WithUserAgent(client).Do(req)
 	if err != nil {
 		return Release{}, false, "", err
 	}
